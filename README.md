@@ -1,1 +1,1 @@
-"# smart-city-platform" 
+# smart-city-platform
