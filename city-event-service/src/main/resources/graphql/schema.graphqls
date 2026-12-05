@@ -1,0 +1,14 @@
+type Query {
+    events: [CityEvent]
+    eventById(id: ID): CityEvent
+}
+
+type CityEvent {
+    id: ID
+    name: String
+    date: String
+    location: String
+}
+type Mutation {
+    bookEvent(eventId: ID, citizenName: String): String
+}

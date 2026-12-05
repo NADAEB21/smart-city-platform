@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "com.smartcity.sensor.grpc"; // This is where generated code goes
+
+service SensorService {
+  rpc GetTrafficData (TrafficRequest) returns (TrafficReply) {}
+}
+
+message TrafficRequest {
+  string sensorId = 1;
+}
+
+message TrafficReply {
+  string status = 1;
+  int32 vehicleCount = 2;
+}

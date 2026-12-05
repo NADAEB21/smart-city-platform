@@ -1,0 +1,41 @@
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+    targetNamespace="http://smartcity.com/utility/schemas"
+    elementFormDefault="qualified">
+
+    <!-- The Request Object: Client sends a "citizenId" -->
+    <xs:element name="GetUtilityRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="citizenId" type="xs:string" />
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- The Response Object: We return energy and water usage -->
+    <xs:element name="GetUtilityResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="energyUsage" type="xs:string" />
+                <xs:element name="waterUsage" type="xs:string" />
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <!-- Payment Request -->
+    <xs:element name="PayUtilityRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="citizenId" type="xs:string" />
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Payment Response -->
+    <xs:element name="PayUtilityResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="status" type="xs:string" />
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+</xs:schema>

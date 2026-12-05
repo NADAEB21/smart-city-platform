@@ -1,0 +1,75 @@
+version: '3.8'
+
+services:
+  # 1. REPORT SERVICE (REST)
+  city-report-service:
+    build: 
+      context: ./city-report-service
+      dockerfile: Dockerfile.report
+    container_name: city-report-service
+    ports:
+      - "8081:8081"
+
+  # 2. UTILITY SERVICE (SOAP)
+  city-utility-service:
+    build: 
+      context: ./city-utility-service
+      dockerfile: Dockerfile.utility
+    container_name: city-utility-service
+    ports:
+      - "8082:8082"
+
+  # 3. EVENT SERVICE (GraphQL)
+  city-event-service:
+    build: 
+      context: ./city-event-service
+      dockerfile: Dockerfile.event
+    container_name: city-event-service
+    ports:
+      - "8083:8083"
+
+  # 4. SENSOR SERVICE (gRPC)
+  city-sensor-service:
+    build: 
+      context: ./city-sensor-service
+      dockerfile: Dockerfile.sensor
+    container_name: city-sensor-service
+    ports:
+      - "9090:9090"
+      - "8084:8084"
+
+  # 5. ORCHESTRATOR (The Brain)
+  city-orchestrator-service:
+    build: 
+      context: ./city-orchestrator-service
+      dockerfile: Dockerfile.orchestrator
+    container_name: city-orchestrator-service
+    ports:
+      - "8085:8085"
+    environment:
+      # These variables override the localhost URLs in your Java code
+      - SERVICES_REPORT=http://city-report-service:8081
+      - SERVICES_UTILITY=http://city-utility-service:8082
+      - SERVICES_EVENT=http://city-event-service:8083
+      - GRPC_CLIENT_SENSORCLIENT_ADDRESS=static://city-sensor-service:9090
+    depends_on:
+      - city-report-service
+      - city-utility-service
+      - city-event-service
+      - city-sensor-service
+
+# 6. API GATEWAY (The Entry Point)
+  city-gateway:   # <--- ADD 2 SPACES HERE
+    build: 
+      context: ./city-gateway
+      dockerfile: Dockerfile.gateway
+    container_name: city-gateway
+    ports:
+      - "8080:8080"
+    environment:
+      - SERVICE_REPORT_URL=http://city-report-service:8081
+      - SERVICE_UTILITY_URL=http://city-utility-service:8082
+      - SERVICE_EVENT_URL=http://city-event-service:8083
+      - SERVICE_ORCHESTRATOR_URL=http://city-orchestrator-service:8085
+    depends_on:
+      - city-orchestrator-service
